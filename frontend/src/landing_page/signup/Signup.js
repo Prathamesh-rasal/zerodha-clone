@@ -3,7 +3,6 @@ import {useState} from 'react'
 import {Link} from 'react-router-dom'
 import OpenAccount from '../OpenAccount'
 import axios, { all } from "axios";
-require('dotenv').config()
 function Signup() {
     let [userName, setUserName] = useState("")
     let [email, setEmail] = useState("")
@@ -33,7 +32,7 @@ function Signup() {
             setPassword("")
             setUserName("")
             console.log(data)
-            window.location.replace("http://localhost:3001");
+            window.location.replace(`${process.env.REACT_APP_DASHBOARD_URL}`);
         }catch(err){
             alert(err.response?.data?.message || "Signup failed");
         }

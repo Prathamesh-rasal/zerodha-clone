@@ -2,7 +2,6 @@ import axios from "axios";
 import React from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-require('dotenv').config()
 function Login() {
   let [loginData, setLoginData] = useState("");
   let [loginPassword, setLoginPassword] = useState("");
@@ -27,11 +26,11 @@ function Login() {
       setLoginData('')
       setLoginPassword('')
       console.log(data);
-      window.location.href = "http://localhost:3001"
+      window.location.href = `${process.env.REACT_APP_DASHBOARD_URL}`
     } catch (err) {
       alert(err.response?.data?.message || "login failed");
     }
-    
+
   };
   return (
     <div
