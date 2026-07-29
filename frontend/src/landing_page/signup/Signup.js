@@ -3,6 +3,7 @@ import {useState} from 'react'
 import {Link} from 'react-router-dom'
 import OpenAccount from '../OpenAccount'
 import axios, { all } from "axios";
+require('dotenv').config()
 function Signup() {
     let [userName, setUserName] = useState("")
     let [email, setEmail] = useState("")
@@ -23,7 +24,7 @@ function Signup() {
     let handleSubmit = async(event) => {
         event.preventDefault()
         try{
-            const data = await axios.post("http://localhost:8080/signup",{
+            const data = await axios.post(`${process.env.REACT_APP_API_URL}/signup`,{
                 username:userName,
                 email : email,
                 password : password

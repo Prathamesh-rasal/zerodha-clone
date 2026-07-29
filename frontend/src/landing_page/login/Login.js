@@ -2,6 +2,7 @@ import axios from "axios";
 import React from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+require('dotenv').config()
 function Login() {
   let [loginData, setLoginData] = useState("");
   let [loginPassword, setLoginPassword] = useState("");
@@ -19,7 +20,7 @@ function Login() {
   let handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const data = await axios.post("http://localhost:8080/login", {
+      const data = await axios.post(`${process.env.REACT_APP_API_URL}/login`, {
         username: loginData,
         password: loginPassword,
       });
@@ -30,6 +31,7 @@ function Login() {
     } catch (err) {
       alert(err.response?.data?.message || "login failed");
     }
+    
   };
   return (
     <div
